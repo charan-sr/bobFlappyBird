@@ -9,29 +9,16 @@ body {
     width: 100vw;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     overflow: hidden;
+    touch-action: none; /* prevent scroll/zoom interfering with game taps */
+    user-select: none;
 }
 
 .background {
     height: 100vh;
     width: 100vw;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    background: url('bg.jpg') no-repeat center center;
-    background-size: cover;
+    background: linear-gradient(to bottom, #87CEEB 0%, #b0e0f7 50%, #d4f1c0 100%);
     position: fixed;
-    filter: brightness(1.1);
     z-index: 1;
-}
-
-.background::after {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: linear-gradient(to bottom, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.2) 100%);
-    pointer-events: none;
-    z-index: 2;
 }
 
 .bird {
@@ -58,30 +45,12 @@ body {
     top: 40vh;
     left: 100vw;
     height: 70vh;
-    width: 6vh;
-    min-width: 40px; /* ensure visible on very small viewports */
-    z-index: 5; /* above background */
-    background: linear-gradient(90deg, #2ecc71, #27ae60);
+    width: 80px;
+    z-index: 5;
     background: url('pipe.jpg');
     background-size: 100% 100%;
     background-repeat: no-repeat;
     box-shadow: -3px 0 10px rgba(0, 0, 0, 0.3);
-    border-left: 3px solid rgba(46, 204, 113, 0.7);
-    border-right: 3px solid rgba(39, 174, 96, 0.5);
-}
-
-.pipe_sprite::before {
-    content: '';
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: repeating-linear-gradient(
-        90deg,
-        transparent,
-        transparent 2px,
-        rgba(0, 0, 0, 0.1) 2px,
-        rgba(0, 0, 0, 0.1) 4px
-    );
 }
 
 .message {
@@ -114,40 +83,41 @@ body {
 .score {
     position: fixed;
     z-index: 50;
-    height: auto;
-    font-size: clamp(1.5rem, 6vw, 10vh);
-    font-weight: 700;
-    color: #fff;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
-    top: 2vh;
-    left: 2vw;
-    padding: 1rem;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 15px;
-    backdrop-filter: blur(10px);
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    top: 1.5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.5rem 1.5rem;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 30px;
+    backdrop-filter: blur(8px);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    white-space: nowrap;
 }
 
 .score_title {
-    display: block;
-    margin-bottom: 0.5rem;
-    color: #FFD700;
-    font-size: 0.8em;
+    color: #fff;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 600;
+    opacity: 0.85;
 }
 
 .score_val {
     color: #FFD700;
     font-weight: 900;
-    display: block;
-    font-size: 1.2em;
+    font-size: clamp(1.4rem, 3.5vw, 2rem);
+    min-width: 2ch;
+    text-align: center;
 }
 
 .best_score {
-    display: block;
-    margin-top: 0.5rem;
     color: #87CEEB;
-    font-size: 0.8em;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    font-weight: 600;
+    border-left: 2px solid rgba(255,255,255,0.2);
+    padding-left: 1rem;
 }
 
 @keyframes fall {
